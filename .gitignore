@@ -1,0 +1,57 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / JS modules
+node_modules/
+
+# Compiled binaries, installers, MSIX packages, scripts & build directories
+*.exe
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.msi
+*.ps1
+*.bat
+dist/
+build/
+packaging/msix/Assets/
+
+# Certificates, secrets, endpoints & sensitive local data
+*.cer
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*
+secrets.*
+credentials.*
+oblique/assets/update_config.json
+packaging/publish_config.json
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+.dev.vars
+*.db
+*.sqlite
+*.sqlite3
+session.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
