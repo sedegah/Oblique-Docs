@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -88,7 +89,8 @@ def check_for_updates(feed_url: str) -> UpdateInfo:
         download_url = ""
         filename = ""
         assets = payload.get("assets") or []
-        for ext in (".exe", ".msix"):
+        preferred_exts = (".exe", ".msix") if sys.platform == "win32" else (".deb", ".appimage")
+        for ext in preferred_exts:
             for asset in assets:
                 name = str(asset.get("name") or "")
                 if name.lower().endswith(ext):
@@ -178,7 +180,7 @@ def download_update(
 def launch_update_installer(installer_path: Path) -> None:
     if not installer_path.exists():
         raise ValueError("Downloaded update installer could not be found.")
-    if installer_path.suffix.lower() == ".exe":
+    if sys.platform == "win32" and installer_path.suffix.lower() == ".exe":
         subprocess.Popen(
             [
                 str(installer_path),
@@ -188,5 +190,7 @@ def launch_update_installer(installer_path: Path) -> None:
             ],
             close_fds=True,
         )
-    else:
+    elif sys.platform == "win32":
         os.startfile(str(installer_path))
+    else:
+        subprocess.Popen(["xdg-open", str(installer_path)], close_fds=True)

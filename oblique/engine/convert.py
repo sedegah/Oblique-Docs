@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import zipfile
 from html import escape
 from pathlib import Path
@@ -23,7 +24,27 @@ def _resolve_output_dir(options: dict[str, Any]) -> Path:
 
 
 def _convert_with_ms_office(src: Path, out_path: Path, mode: str) -> bool:
-    """Convert Office documents using installed Microsoft Office via Windows COM."""
+    """Convert Office documents using installed Microsoft Office on Windows (or soffice on Linux)."""
+    if sys.platform != "win32":
+        soffice = shutil.which("soffice") or shutil.which("libreoffice")
+        if not soffice:
+            return False
+        target_fmt = "docx" if mode == "pdf-to-word" else "pdf"
+        try:
+            proc = subprocess.run(
+                [soffice, "--headless", "--convert-to", target_fmt, "--outdir", str(out_path.parent), str(src)],
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            generated = out_path.parent / f"{src.stem}.{target_fmt}"
+            if proc.returncode == 0 and generated.exists():
+                if generated != out_path:
+                    shutil.move(str(generated), str(out_path))
+                return out_path.exists() and out_path.stat().st_size > 0
+        except Exception:
+            return False
+        return False
     if shutil.which("powershell") is None:
         return False
     in_abs = str(src.resolve()).replace("'", "''")

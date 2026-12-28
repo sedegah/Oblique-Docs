@@ -6,6 +6,7 @@ import base64
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -389,7 +390,10 @@ class DesktopBridge(QObject):
         try:
             p = Path(path_str) if path_str else self._last_output
             if p and p.exists():
-                os.startfile(str(p))
+                if sys.platform == "win32":
+                    os.startfile(str(p))
+                else:
+                    subprocess.Popen(["xdg-open", str(p)])
         except Exception:
             pass
 
@@ -398,7 +402,11 @@ class DesktopBridge(QObject):
         try:
             p = Path(path_str) if path_str else self._last_output
             if p and p.exists():
-                subprocess.Popen(["explorer", "/select,", str(p)])
+                if sys.platform == "win32":
+                    subprocess.Popen(["explorer", "/select,", str(p)])
+                else:
+                    target = p if p.is_dir() else p.parent
+                    subprocess.Popen(["xdg-open", str(target)])
         except Exception:
             pass
 

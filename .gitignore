@@ -20,6 +20,9 @@ node_modules/
 *.appx
 *.appxbundle
 *.msi
+*.deb
+*.AppImage
+*.rpm
 *.ps1
 *.bat
 dist/

@@ -75,10 +75,57 @@ $jsonOut = $results | ConvertTo-Json -Depth 6 -Compress
 """
 
 
-def _run_windows_native_ocr(image_paths: list[Path]) -> list[dict[str, Any]]:
-    """Run Windows 10/11 built-in offline OCR engine on a batch of PNG images in a single process."""
-    if sys.platform != "win32" or not image_paths:
+def _run_linux_tesseract_ocr(image_paths: list[Path]) -> list[dict[str, Any]]:
+    tess = shutil.which("tesseract")
+    if not tess or not image_paths:
         return []
+    results: list[dict[str, Any]] = []
+    for img_path in image_paths:
+        proc = subprocess.run(
+            [tess, str(img_path), "stdout", "--psm", "3", "tsv"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        if proc.returncode != 0:
+            results.append({"path": str(img_path), "text": "", "lines": []})
+            continue
+        words: list[dict[str, Any]] = []
+        tokens: list[str] = []
+        for row in proc.stdout.splitlines()[1:]:
+            cols = row.split("\t")
+            if len(cols) >= 12 and cols[11].strip():
+                txt = cols[11].strip()
+                tokens.append(txt)
+                try:
+                    words.append(
+                        {
+                            "t": txt,
+                            "x": float(cols[6]),
+                            "y": float(cols[7]),
+                            "w": float(cols[8]),
+                            "h": float(cols[9]),
+                        }
+                    )
+                except ValueError:
+                    pass
+        full_text = " ".join(tokens)
+        results.append(
+            {
+                "path": str(img_path),
+                "text": full_text,
+                "lines": [{"text": full_text, "words": words}] if words else [],
+            }
+        )
+    return results
+
+
+def _run_windows_native_ocr(image_paths: list[Path]) -> list[dict[str, Any]]:
+    """Run built-in offline OCR (Windows.Media.Ocr on Windows, Tesseract on Linux)."""
+    if not image_paths:
+        return []
+    if sys.platform != "win32":
+        return _run_linux_tesseract_ocr(image_paths)
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         script_path = tmp_dir / "win_ocr.ps1"
