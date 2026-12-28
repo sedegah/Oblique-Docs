@@ -30,18 +30,30 @@ def _convert_with_ms_office(src: Path, out_path: Path, mode: str) -> bool:
         if not soffice:
             return False
         target_fmt = "docx" if mode == "pdf-to-word" else "pdf"
+        import tempfile
+
         try:
-            proc = subprocess.run(
-                [soffice, "--headless", "--convert-to", target_fmt, "--outdir", str(out_path.parent), str(src)],
-                capture_output=True,
-                text=True,
-                timeout=60,
-            )
-            generated = out_path.parent / f"{src.stem}.{target_fmt}"
-            if proc.returncode == 0 and generated.exists():
-                if generated != out_path:
-                    shutil.move(str(generated), str(out_path))
-                return out_path.exists() and out_path.stat().st_size > 0
+            with tempfile.TemporaryDirectory(prefix="oblique-lo-") as lo_prof:
+                cmd = [
+                    soffice,
+                    f"-env:UserInstallation=file://{lo_prof}",
+                    "--headless",
+                    "--norestore",
+                ]
+                if mode == "pdf-to-word":
+                    cmd.append("--infilter=writer_pdf_import")
+                cmd.extend(["--convert-to", target_fmt, "--outdir", str(out_path.parent), str(src)])
+                proc = subprocess.run(
+                    cmd,
+                    capture_output=True,
+                    text=True,
+                    timeout=90,
+                )
+                generated = out_path.parent / f"{src.stem}.{target_fmt}"
+                if proc.returncode == 0 and generated.exists():
+                    if generated != out_path:
+                        shutil.move(str(generated), str(out_path))
+                    return out_path.exists() and out_path.stat().st_size > 0
         except Exception:
             return False
         return False

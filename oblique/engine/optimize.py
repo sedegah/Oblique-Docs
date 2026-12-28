@@ -371,19 +371,28 @@ class OcrPdfEngine(BaseToolEngine):
         if ocrmypdf:
             if on_progress:
                 on_progress(40, "Recognizing text...")
-            subprocess.run(
-                [ocrmypdf, "--skip-text", str(src), str(out_path)],
-                check=True,
-                capture_output=True,
-            )
-            pages = len(PdfReader(str(out_path)).pages)
-            return JobResult(
-                title="OCR complete",
-                subtitle=f"{out_name} is saved in {out_dir.name or out_dir}",
-                summary=f"{pages} searchable pages ready",
-                output_path=out_path,
-                action_label="OCR applied",
-                metadata={"pages": pages},
+            try:
+                subprocess.run(
+                    [ocrmypdf, "--skip-text", str(src), str(out_path)],
+                    check=True,
+                    capture_output=True,
+                    timeout=180,
+                )
+                pages = len(PdfReader(str(out_path)).pages)
+                return JobResult(
+                    title="OCR complete",
+                    subtitle=f"{out_name} is saved in {out_dir.name or out_dir}",
+                    summary=f"{pages} searchable pages ready",
+                    output_path=out_path,
+                    action_label="OCR applied",
+                    metadata={"pages": pages},
+                )
+            except Exception:
+                pass
+
+        if sys.platform != "win32" and not shutil.which("tesseract"):
+            raise ValueError(
+                "Offline OCR on Linux requires Tesseract. Install it with: sudo apt install tesseract-ocr"
             )
 
         reader = PdfReader(str(src))
