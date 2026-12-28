@@ -25,6 +25,7 @@ node_modules/
 dist/
 build/
 packaging/
+store-assets/
 
 # Certificates, secrets, endpoints & sensitive local data
 *.cer
