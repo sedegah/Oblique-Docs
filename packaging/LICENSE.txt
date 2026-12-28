@@ -1,0 +1,12 @@
+Oblique Docs Desktop PDF Suite
+Copyright (c) 2026 Oblique Docs
+
+All PDF processing runs locally on your computer unless you explicitly
+connect and invoke an online AI provider under Intelligence tools.
+
+Permission is granted to install and use this software on personal and
+commercial Windows workstations in accordance with your organization's
+policies.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED.
