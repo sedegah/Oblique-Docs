@@ -9,8 +9,36 @@
 </p>
 
 <p align="center">
-  Merge, split, compress, convert, edit, sign, and compare your PDFs and Office documents - completely offline, with no accounts, no cloud uploads, no file limits, and no subscriptions.
+  Merge, split, compress, convert, edit, sign, and compare your PDFs and Office documents - completely offline on Windows and Linux, with no accounts, no cloud uploads, no file limits, and no subscriptions.
 </p>
+
+---
+
+## Download & Install
+
+### Windows
+- **WinGet**:
+  ```powershell
+  winget install KimathiSedegah.ObliqueDocs
+  ```
+- **Installer / Package**: Download `ObliqueDocs-Setup-0.1.1.exe` or `ObliqueDocs-0.1.1.msix` from the [Releases](https://github.com/sedegah/Oblique-Docs/releases/latest) page or [obliquedocs.sedegahkimathi.workers.dev](https://obliquedocs.sedegahkimathi.workers.dev).
+
+### Linux
+- **One-line install (Ubuntu, Debian, Fedora, Arch, openSUSE)**:
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/sedegah/Oblique-Docs/main/install.sh | bash
+  ```
+- **Debian / Ubuntu (`.deb`)**:
+  ```bash
+  curl -fLO https://github.com/sedegah/Oblique-Docs/releases/download/v0.1.1/ObliqueDocs-0.1.1-amd64.deb
+  sudo apt install ./ObliqueDocs-0.1.1-amd64.deb
+  ```
+- **Portable AppImage (Any 64-bit Linux)**:
+  ```bash
+  curl -fLO https://github.com/sedegah/Oblique-Docs/releases/download/v0.1.1/ObliqueDocs-0.1.1-x86_64.AppImage
+  chmod +x ObliqueDocs-0.1.1-x86_64.AppImage
+  ./ObliqueDocs-0.1.1-x86_64.AppImage
+  ```
 
 ---
 
