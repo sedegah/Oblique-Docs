@@ -1,14 +1,3 @@
-"""Rebuild public/index.html from the exported landing page.
-
-The landing page is a self-extracting HTML bundle. This script keeps the exported
-UI exactly as-is and changes only:
-  * the download links (hero CTA, download panel, footer)
-  * the existing footer "Privacy policy" link, which points at /privacy/
-  * adds the requested hidden-scrollbar CSS
-
-It also copies the logo, fonts, and the font licence notice used by privacy/.
-"""
-
 from __future__ import annotations
 
 import base64
@@ -42,7 +31,7 @@ SCROLLBAR_CSS = (
     '<meta property="og:title" content="Oblique Docs">'
     '<meta property="og:description" content="Fast, private PDF and Office tools that stay on your computer.">'
     '<meta property="og:image" content="/og-image.png">'
-    "<style>html,body{scrollbar-width:none;-ms-overflow-style:none}"
+    "<style>html,body{background:#14111f;scrollbar-width:none;-ms-overflow-style:none}"
     "html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}</style>"
 )
 
@@ -126,13 +115,25 @@ a.mcta:hover, a.mcta:active { color: #eeebf7; translate: 4px 4px; box-shadow: 4p
 .nav-tools-bars i { display: block; width: 4px; height: 15px; transform: skewX(-14deg); }
 .nav-tools-arrow { display: inline-block; font-size: 15px; line-height: 1; transition: transform .15s; }
 .nav-tools-btn:hover .nav-tools-arrow { transform: translateX(3px); }
-.hb { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 30px; border-radius: 10px; font-weight: 700; font-size: 18px; text-decoration: none; transition: translate .15s }
+.desk > header > div { min-height: clamp(56px, 7vh, 72px) !important; }
+.hero-in { max-width: 1140px; margin: 0 auto; padding: clamp(18px, 4.2vh, 64px) 24px 0; box-sizing: border-box; }
+.hero-h1 { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; font-size: clamp(48px, min(8.6vw, 13vh), 132px); line-height: 1.03; font-style: oblique 10deg; }
+.hero-h1 span { display: inline-block; background: #9d95f0; color: #14111f; padding: 0 clamp(20px, 2.5vw, 36px) clamp(4px, .6vh, 8px) clamp(14px, 1.8vw, 24px); clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+.hero-sub { font-size: clamp(16px, min(1.75vw, 2.6vh), 22px); color: #c4bfd6; margin: clamp(12px, 2.4vh, 26px) auto clamp(16px, 3vh, 30px); max-width: 30em; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.4vw, 16px); justify-content: center; }
+.hero-stage { position: relative; margin-top: clamp(18px, 3.4vh, 38px); height: clamp(210px, 36vh, 330px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1vw, 10px); align-items: end; }
+.hb { display: inline-flex; align-items: center; gap: 10px; min-height: clamp(46px, 6.6vh, 60px); padding: 0 clamp(20px, 2.2vw, 30px); border-radius: 10px; font-weight: 700; font-size: clamp(15px, min(1.4vw, 2.2vh), 18px); text-decoration: none; transition: translate .15s }
 .hb:hover { translate: 0 -3px }
 a.solid, a.solid:hover { background: #9d95f0; color: #14111f }
 a.line { box-shadow: inset 0 0 0 2px #4a4361 }
-.col { position: relative; z-index: 1; box-sizing: border-box; padding: 20px 8px; border-radius: 14px 14px 0 0; color: #14111f; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; animation: rise .7s both; transition: translate .2s }
+.col { position: relative; z-index: 1; box-sizing: border-box; padding: clamp(12px, 2.2vh, 20px) 8px; border-radius: 14px 14px 0 0; color: #14111f; display: flex; flex-direction: column; gap: 4px; font-size: clamp(11px, 1.05vw, 14px); font-weight: 600; animation: rise .7s both; transition: translate .2s }
+.col b { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; font-size: clamp(17px, min(2.2vw, 3.3vh), 28px); line-height: 1.05; }
+.col-tall { height: 88%; }
+.col-mid { height: 73%; }
+.col-low { height: 55%; }
 .col:hover { translate: 0 -8px }
-.sheet { position: absolute; left: 50%; margin-left: -70px; bottom: 135px; width: 140px; height: 182px; box-sizing: border-box; padding: 20px 16px; background: #f1effa; display: flex; flex-direction: column; gap: 12px; rotate: 6deg; animation: drop 4s ease-in-out infinite }
+.sheet { position: absolute; left: 50%; margin-left: calc(clamp(92px, 12.5vh, 140px) / -2); bottom: 42%; width: clamp(92px, 12.5vh, 140px); height: clamp(120px, 16.5vh, 182px); box-sizing: border-box; padding: clamp(12px, 1.8vh, 20px) clamp(10px, 1.4vh, 16px); background: #f1effa; display: flex; flex-direction: column; gap: clamp(7px, 1.1vh, 12px); rotate: 6deg; animation: drop 4s ease-in-out infinite }
+.sheet img { width: clamp(26px, 3.8vh, 40px); height: clamp(26px, 3.8vh, 40px); }
 @keyframes drop { 0% { translate: 0 -40px; opacity: 0 } 25%, 70% { translate: 0 0; opacity: 1 } 100% { translate: 0 110px; opacity: 1 } }
 @keyframes wipe { from { clip-path: polygon(26px 0, 26px 0, 0 100%, 0 100%) } }
 @keyframes spin { from { rotate: -270deg; scale: .4 } }
@@ -159,7 +160,8 @@ a.line { box-shadow: inset 0 0 0 2px #4a4361 }
 .dl-veil:target, .dl-veil.open { display: flex; animation: dlFade .18s ease-out both; }
 .dl-backdrop { position: fixed; inset: 0; z-index: 0; cursor: default; }
 @keyframes dlFade { from { opacity: 0 } to { opacity: 1 } }
-.dl-modal { position: relative; z-index: 1; width: 100%; max-width: 920px; background: #13111c; border: 1px solid #2f2a45; border-radius: 24px; padding: 36px 36px 30px; box-sizing: border-box; box-shadow: 0 28px 80px rgba(0,0,0,.6); color: #eeebf7; font-family: 'Instrument Sans', system-ui, sans-serif; max-height: 92vh; overflow-y: auto; }
+.dl-modal { position: relative; z-index: 1; width: 100%; max-width: 920px; background: #13111c; border: 1px solid #2f2a45; border-radius: 24px; padding: 36px 36px 30px; box-sizing: border-box; box-shadow: 0 28px 80px rgba(0,0,0,.6); color: #eeebf7; font-family: 'Instrument Sans', system-ui, sans-serif; max-height: 92vh; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; }
+.dl-modal::-webkit-scrollbar { display: none; }
 .dl-close { position: absolute; top: 24px; right: 24px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid #352f4d; background: #1d192b; color: #c4bfd6; font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
 .dl-close:hover { background: #2c2642; color: #ffffff; border-color: #9d95f0; }
 .ob-footer { background: #100e1a; border-top: 1px solid #262138; color: #c4bfd6; font-family: 'Instrument Sans', system-ui, sans-serif; }
@@ -180,10 +182,6 @@ a.line { box-shadow: inset 0 0 0 2px #4a4361 }
 .dl-sub { margin: 0 0 28px; font-size: 15px; color: #b8b2cf; max-width: 48em; }
 .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 780px) { .dl-grid { grid-template-columns: 1fr; } .dl-modal { padding: 26px 20px 22px; } }
-.dl-cli { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: #1a1628; border: 1px solid #2e2845; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 780px) { .dl-cli { grid-template-columns: 1fr; } }
-.dl-cli-lbl { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #9d95f0; margin-bottom: 6px; }
-.dl-cli code { display: block; padding: 10px 12px; border-radius: 9px; background: #100e1a; border: 1px solid #28233c; color: #eeebf7; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; overflow-x: auto; white-space: nowrap; user-select: all; }
 .dl-card { display: flex; flex-direction: column; background: #ffffff; color: #14111f; border-radius: 18px; padding: 22px 22px 18px; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease; }
 .dl-card:hover { color: #14111f; transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,0,0,.35); }
 .dl-icon { width: 42px; height: 42px; border-radius: 11px; background: #14111f; color: #ffffff; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
@@ -192,6 +190,19 @@ a.line { box-shadow: inset 0 0 0 2px #4a4361 }
 .dl-card p { margin: 0 0 22px; font-size: 13.5px; line-height: 1.5; color: #4b4563; flex: 1; }
 .dl-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #e6e3f0; font-weight: 700; font-size: 14px; color: #14111f; }
 .dl-note { margin-top: 20px; font-size: 13px; color: #9c95b8; }
+@media (max-height: 820px) {
+  .dl-modal { padding: 22px 26px 20px; }
+  .dl-kick { margin-bottom: 6px; }
+  .dl-title { font-size: clamp(24px, 3.2vw, 34px); margin-bottom: 6px; }
+  .dl-sub { margin-bottom: 16px; font-size: 14px; }
+  .dl-grid { gap: 12px; }
+  .dl-card { padding: 15px 18px 13px; border-radius: 15px; }
+  .dl-icon { width: 34px; height: 34px; margin-bottom: 10px; border-radius: 9px; }
+  .dl-card h3 { font-size: 20px; margin-bottom: 6px; }
+  .dl-card p { margin-bottom: 12px; font-size: 13px; line-height: 1.42; }
+  .dl-foot { padding-top: 10px; font-size: 13.5px; }
+  .dl-note { margin-top: 14px; font-size: 12.5px; }
+}
 @media (prefers-reduced-motion: reduce) { .mob .tag, .mcta, .nav-tools-btn, .dl-card { animation: none; transition: none } }
 """
 
@@ -243,26 +254,16 @@ MOBILE_HTML = f"""<div class="mob">
         <div class="dl-foot"><span>Download .AppImage</span><span>↓</span></div>
       </a>
     </div>
-    <div class="dl-cli">
-      <div>
-        <div class="dl-cli-lbl">Windows (WinGet)</div>
-        <code>winget install KimathiSedegah.ObliqueDocs</code>
-      </div>
-      <div>
-        <div class="dl-cli-lbl">Linux (One-line install)</div>
-        <code>curl -fsSL https://raw.githubusercontent.com/sedegah/Oblique-Docs/main/install.sh | bash</code>
-      </div>
-    </div>
     <div class="dl-note">Not sure? Choose the EXE installer on Windows, DEB on Ubuntu/Debian, or AppImage on Fedora/Arch/openSUSE.</div>
   </div>
 </div>"""
 
-DESKTOP_HERO_HTML = f"""<section style="background:#14111f;overflow:hidden;text-align:center"><div style="max-width:1140px;margin:0 auto;padding:72px 24px 0;box-sizing:border-box">
-<h1 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:clamp(64px,10vw,140px);line-height:1.05;font-style:oblique 10deg">Drop it. <span style="display:inline-block;background:#9d95f0;color:#14111f;padding:0 36px 8px 24px;clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%)">Fix it.</span></h1>
-<p style="font-size:22px;color:#c4bfd6;margin:28px auto 32px;max-width:30em">Merge, sign, shrink or convert your PDFs without your files leaving your computer.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"><a class="hb solid" href="#choose-download" data-dl-open="1"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"></path></svg>Download for Windows</a><a class="hb line" href="{DEB_URL}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"></path></svg>Download for Linux</a></div>
-<div style="position:relative;margin-top:40px;height:330px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end">
-<span class="sheet" aria-hidden="true"><img src="bdf84edd-c019-452e-a903-2319dc27929e" alt="" style="width:40px;height:40px"><span style="height:8px;width:100%;background:#cfcbe0"></span><span style="height:8px;width:82%;background:#cfcbe0"></span><span style="height:8px;width:94%;background:#cfcbe0"></span><span style="height:8px;width:64%;background:#cfcbe0"></span></span><div class="col" style="height:290px;background:#e9815f;animation-delay:0.0s"><b style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:28px">Organize</b><span>Merge · Split · Reorder</span></div><div class="col" style="height:240px;background:#a9cf63;animation-delay:0.08s"><b style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:28px">Optimize</b><span>Compress · Repair · OCR</span></div><div class="col" style="height:180px;background:#e8c252;animation-delay:0.16s"><b style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:28px">Convert</b><span>To and from PDF</span></div><div class="col" style="height:240px;background:#62b7dc;animation-delay:0.24s"><b style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:28px">Edit</b><span>Rotate · Crop · Watermark</span></div><div class="col" style="height:290px;background:#dd85bc;animation-delay:0.32s"><b style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:28px">Security</b><span>Sign · Protect · Unlock</span></div></div></div></section>"""
+DESKTOP_HERO_HTML = f"""<section style="background:#14111f;overflow:hidden;text-align:center"><div class="hero-in">
+<h1 class="hero-h1">Drop it. <span>Fix it.</span></h1>
+<p class="hero-sub">Merge, sign, shrink or convert your PDFs without your files leaving your computer.</p>
+<div class="hero-cta"><a class="hb solid" href="#choose-download" data-dl-open="1"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"></path></svg>Download for Windows</a><a class="hb line" href="{DEB_URL}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"></path></svg>Download for Linux</a></div>
+<div class="hero-stage">
+<span class="sheet" aria-hidden="true"><img src="bdf84edd-c019-452e-a903-2319dc27929e" alt=""><span style="height:8px;width:100%;background:#cfcbe0"></span><span style="height:8px;width:82%;background:#cfcbe0"></span><span style="height:8px;width:94%;background:#cfcbe0"></span><span style="height:8px;width:64%;background:#cfcbe0"></span></span><div class="col col-tall" style="background:#e9815f;animation-delay:0.0s"><b>Organize</b><span>Merge · Split · Reorder</span></div><div class="col col-mid" style="background:#a9cf63;animation-delay:0.08s"><b>Optimize</b><span>Compress · Repair · OCR</span></div><div class="col col-low" style="background:#e8c252;animation-delay:0.16s"><b>Convert</b><span>To and from PDF</span></div><div class="col col-mid" style="background:#62b7dc;animation-delay:0.24s"><b>Edit</b><span>Rotate · Crop · Watermark</span></div><div class="col col-tall" style="background:#dd85bc;animation-delay:0.32s"><b>Security</b><span>Sign · Protect · Unlock</span></div></div></div></section>"""
 
 DESKTOP_FOOTER_HTML = f"""<footer class="ob-footer">
   <div class="ob-footer-in">
@@ -293,6 +294,8 @@ DESKTOP_FOOTER_HTML = f"""<footer class="ob-footer">
 MODAL_ESCAPE_SCRIPT = """<script>(function(){function v(){return document.getElementById('choose-download');}function open(e){if(e)e.preventDefault();var el=v();if(el)el.classList.add('open');}function close(e){if(e)e.preventDefault();var el=v();if(el)el.classList.remove('open');if(location.hash==='#choose-download'){try{history.replaceState(null,'',location.pathname+location.search);}catch(_){location.hash='#_close';}}}document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a'):null;if(!t)return;var h=t.getAttribute('href');if(h==='#choose-download')return open(e);if(h==='#_close')return close(e);},true);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>"""
 
 LOGO_ID = "bdf84edd-c019-452e-a903-2319dc27929e"
+PREVIEW_ID = "b319c5a9-cd59-4d38-ac0b-af37265038a4"
+RUNTIME_SCRIPT_ID = "04c90e28-dc5f-4ea1-ae4f-258a8e5f7a66"
 FONT_IDS = {
     "d189709c-d88d-44ef-a729-84adf0dbc8c7": "bricolage-grotesque-800.woff2",
     "c09fd9be-46d3-417e-b128-0c74101af027": "instrument-sans.woff2",
@@ -380,49 +383,31 @@ def main() -> None:
     template = template.replace(desk_close, "</footer></div>\n" + MOBILE_HTML + "\n</div></x-dc>", 1)
     template = template.replace("</body>", MODAL_ESCAPE_SCRIPT + "\n</body>", 1)
 
-    # Re-encode the template as a JSON string inside the script element. Escape
-    # every "<" so no literal closing tag can terminate the script element.
-    encoded = json.dumps(template, ensure_ascii=False).replace("<", "\\u003C")
-    rebuilt = (
-        html[: template_match.start()]
-        + template_match.group(1)
-        + "\n"
-        + encoded
-        + "\n  "
-        + template_match.group(3)
-        + html[template_match.end() :]
+    # Move <helmet> styles into <head> and unwrap the static <x-dc> shell so the
+    # page renders immediately with zero JS unpacking or loading screen.
+    helmet_match = re.search(r"<helmet>(.*?)</helmet>", template, re.DOTALL)
+    if not helmet_match:
+        raise SystemExit("Could not find <helmet> block")
+    helmet_css = helmet_match.group(1)
+    template = template[: helmet_match.start()] + template[helmet_match.end() :]
+    template = template.replace(f'<script src="{RUNTIME_SCRIPT_ID}"></script>', "", 1)
+    template = template.replace("</head>", helmet_css + "\n</head>", 1)
+    template = template.replace("<x-dc>", "", 1)
+    template = template.replace("</x-dc>", "", 1)
+    template = re.sub(
+        r'<script type="text/x-dc"[^>]*>.*?</script>\s*', "", template, flags=re.DOTALL
     )
-    outer_head_tags = (
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        '  <title>Oblique Docs</title>\n'
-        '  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">\n'
-        '  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">\n'
-        '  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">\n'
-        '  <link rel="icon" href="/favicon.ico?v=2" sizes="any">\n'
-        '  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">\n'
-        '  <link rel="manifest" href="/site.webmanifest">\n'
-        '  <meta name="theme-color" content="#14111f">\n'
-        '  <meta property="og:title" content="Oblique Docs">\n'
-        '  <meta property="og:description" content="Fast, private PDF and Office tools that stay on your computer.">\n'
-        '  <meta property="og:image" content="/og-image.png">'
-    )
-    rebuilt = rebuilt.replace("<title>Oblique Docs</title>", outer_head_tags, 1)
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(rebuilt, encoding="utf-8")
 
-    # Sanity-check the result.
-    check = OUTPUT.read_text(encoding="utf-8")
-    check_match = re.search(
-        r'(<script type="__bundler/template">)(.*?)(</script>)', check, re.DOTALL
-    )
-    assert check_match
-    decoded_back = json.loads(check_match.group(2))
-    assert decoded_back == template
-    assert f'href="{DOWNLOAD_URL}"' in decoded_back
-    assert f'href="{PRIVACY_URL}"' in decoded_back
-    assert SCROLLBAR_CSS in decoded_back
+    # Replace bundled asset UUIDs with direct static paths under /assets/.
+    asset_urls = {
+        LOGO_ID: "/assets/logo.png",
+        PREVIEW_ID: "/assets/app-preview.png",
+        **{asset_id: f"/assets/fonts/{filename}" for asset_id, filename in FONT_IDS.items()},
+    }
+    for asset_id, url in asset_urls.items():
+        template = template.replace(asset_id, url)
 
-    # Copy assets used by the privacy page (and keep the font licence with them).
+    # Copy assets used by the landing and privacy pages (and keep the font licence with them).
     manifest_match = re.search(
         r'<script type="__bundler/manifest">(.*?)</script>', html, re.DOTALL
     )
@@ -436,6 +421,7 @@ def main() -> None:
     fonts.mkdir(parents=True, exist_ok=True)
 
     (assets / "logo.png").write_bytes(decode_asset(manifest[LOGO_ID]))
+    (assets / "app-preview.png").write_bytes(decode_asset(manifest[PREVIEW_ID]))
     for asset_id, filename in FONT_IDS.items():
         (fonts / filename).write_bytes(decode_asset(manifest[asset_id]))
 
@@ -450,12 +436,28 @@ def main() -> None:
             + "\n"
         )
         (fonts / "OFL.txt").write_text(text, encoding="utf-8")
+        template = template.replace("<head>", "<head>\n<!--\n" + licence.group(1).strip() + "\n-->", 1)
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(template, encoding="utf-8")
+
+    # Sanity-check the result.
+    check = OUTPUT.read_text(encoding="utf-8")
+    assert f'href="{DOWNLOAD_URL}"' in check
+    assert f'href="{PRIVACY_URL}"' in check
+    assert SCROLLBAR_CSS in check
+    assert "__bundler_placeholder" not in check
+    assert "dl-cli" not in check
+    assert ".dl-modal::-webkit-scrollbar" in check
+    for asset_id in asset_urls:
+        assert asset_id not in check, f"Unresolved asset UUID {asset_id}"
 
     print(f"Wrote {OUTPUT} ({OUTPUT.stat().st_size:,} bytes)")
     print(f"  download links updated: {download_count} -> {DOWNLOAD_URL}")
     print(f"  privacy link updated:   {privacy_count} -> {PRIVACY_URL}")
-    print("  hidden scrollbar CSS added")
-    print("  logo, fonts and font licence copied to public/assets/")
+    print("  hidden scrollbar CSS added (page + download modal)")
+    print("  removed CLI install section from download modal")
+    print("  unpacked static HTML & assets (removed JS bundler loading screen)")
 
 
 if __name__ == "__main__":
