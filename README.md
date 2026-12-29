@@ -14,34 +14,6 @@
 
 ---
 
-## Download & Install
-
-### Windows
-- **WinGet**:
-  ```powershell
-  winget install KimathiSedegah.ObliqueDocs
-  ```
-- **Installer / Package**: Download `ObliqueDocs-Setup-0.1.1.exe` or `ObliqueDocs-0.1.1.msix` from the [Releases](https://github.com/sedegah/Oblique-Docs/releases/latest) page or [obliquedocs.sedegahkimathi.workers.dev](https://obliquedocs.sedegahkimathi.workers.dev).
-
-### Linux
-- **One-line install (Ubuntu, Debian, Fedora, Arch, openSUSE)**:
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/sedegah/Oblique-Docs/main/install.sh | bash
-  ```
-- **Debian / Ubuntu (`.deb`)**:
-  ```bash
-  curl -fLO https://github.com/sedegah/Oblique-Docs/releases/download/v0.1.1/ObliqueDocs-0.1.1-amd64.deb
-  sudo apt install ./ObliqueDocs-0.1.1-amd64.deb
-  ```
-- **Portable AppImage (Any 64-bit Linux)**:
-  ```bash
-  curl -fLO https://github.com/sedegah/Oblique-Docs/releases/download/v0.1.1/ObliqueDocs-0.1.1-x86_64.AppImage
-  chmod +x ObliqueDocs-0.1.1-x86_64.AppImage
-  ./ObliqueDocs-0.1.1-x86_64.AppImage
-  ```
-
----
-
 ## Why Oblique Docs?
 
 - **100% private and offline** - Your contracts, invoices, CVs, and scans never leave your computer. Nothing is ever uploaded to a server.
@@ -126,3 +98,31 @@ Oblique Docs checks for new versions automatically in the background and lets yo
 ## Privacy Promise
 
 Oblique Docs is built around one simple rule: **your documents belong to you.** All reading, editing, OCR, conversion, signing, and comparison happen directly on your computer - never in the cloud.
+
+---
+
+## Download & Install
+
+### Windows
+- **WinGet**:
+  ```powershell
+  winget install KimathiSedegah.ObliqueDocs
+  ```
+- **Installer / Package**: Download `ObliqueDocs-Setup-0.1.1.exe` or `ObliqueDocs-0.1.1.msix` from the [Releases](https://github.com/sedegah/Oblique-Docs/releases/latest) page or [obliquedocs.sedegahkimathi.workers.dev](https://obliquedocs.sedegahkimathi.workers.dev).
+
+### Linux
+- **One-line install (Ubuntu, Debian, Fedora, Arch, openSUSE)**:
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/sedegah/Oblique-Docs/main/install.sh | bash
+  ```
+- **Debian / Ubuntu (`.deb`)**:
+  ```bash
+  curl -fLO https://github.com/sedegah/Oblique-Docs/releases/download/v0.1.1/ObliqueDocs-0.1.1-amd64.deb
+  sudo apt install ./ObliqueDocs-0.1.1-amd64.deb
+  ```
+- **Portable AppImage (Any 64-bit Linux)**:
+  ```bash
+  curl -fLO https://github.com/sedegah/Oblique-Docs/releases/download/v0.1.1/ObliqueDocs-0.1.1-x86_64.AppImage
+  chmod +x ObliqueDocs-0.1.1-x86_64.AppImage
+  ./ObliqueDocs-0.1.1-x86_64.AppImage
+  ```
