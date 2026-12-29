@@ -274,25 +274,28 @@ a.mcta:hover, a.mcta:active { color: #eeebf7; translate: 4px 4px; box-shadow: 4p
 .nav-tools-bars i { display: block; width: 4px; height: 15px; transform: skewX(-14deg); }
 .nav-tools-arrow { display: inline-block; font-size: 15px; line-height: 1; transition: transform .15s; }
 .nav-tools-btn:hover .nav-tools-arrow { transform: translateX(3px); }
-.desk > header > div { min-height: clamp(56px, 7vh, 72px) !important; }
-.hero-in { max-width: 1140px; margin: 0 auto; padding: clamp(18px, 4.2vh, 64px) 24px 0; box-sizing: border-box; }
-.hero-h1 { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; font-size: clamp(48px, min(8.6vw, 13vh), 132px); line-height: 1.03; font-style: oblique 10deg; }
-.hero-h1 span { display: inline-block; background: #9d95f0; color: #14111f; padding: 0 clamp(20px, 2.5vw, 36px) clamp(4px, .6vh, 8px) clamp(14px, 1.8vw, 24px); clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
-.hero-sub { font-size: clamp(16px, min(1.75vw, 2.6vh), 22px); color: #c4bfd6; margin: clamp(12px, 2.4vh, 26px) auto clamp(16px, 3vh, 30px); max-width: 30em; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.4vw, 16px); justify-content: center; }
-.hero-stage { position: relative; margin-top: clamp(18px, 3.4vh, 38px); height: clamp(210px, 36vh, 330px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1vw, 10px); align-items: end; }
-.hb { display: inline-flex; align-items: center; gap: 10px; min-height: clamp(46px, 6.6vh, 60px); padding: 0 clamp(20px, 2.2vw, 30px); border-radius: 10px; font-weight: 700; font-size: clamp(15px, min(1.4vw, 2.2vh), 18px); text-decoration: none; transition: translate .15s }
+:root { --hdr-h: clamp(58px, 7.5vh, 72px); }
+.desk > header > div { min-height: var(--hdr-h) !important; }
+.hero-sec { background: #14111f; overflow: hidden; text-align: center; height: calc(100svh - var(--hdr-h)); min-height: 520px; max-height: 920px; display: flex; flex-direction: column; }
+.hero-in { width: 100%; max-width: 1140px; height: 100%; margin: 0 auto; padding: clamp(12px, 2.5vh, 40px) 24px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+.hero-top { margin: auto 0; padding-bottom: clamp(14px, 2.4vh, 32px); }
+.hero-h1 { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; font-size: clamp(56px, min(9.4vw, 15.5vh), 140px); line-height: 1.03; font-style: oblique 10deg; }
+.hero-h1 span { display: inline-block; background: #9d95f0; color: #14111f; padding: 0 clamp(22px, 2.6vw, 36px) clamp(4px, .6vh, 8px) clamp(16px, 1.9vw, 24px); clip-path: polygon(24px 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
+.hero-sub { font-size: clamp(17px, min(1.8vw, 2.7vh), 22px); color: #c4bfd6; margin: clamp(14px, 2.5vh, 28px) auto clamp(18px, 3vh, 32px); max-width: 30em; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: clamp(12px, 1.4vw, 16px); justify-content: center; }
+.hero-stage { position: relative; flex-shrink: 0; height: clamp(210px, 39vh, 330px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1vw, 10px); align-items: end; }
+.hb { display: inline-flex; align-items: center; gap: 11px; min-height: clamp(48px, 6.8vh, 60px); padding: 0 clamp(22px, 2.3vw, 30px); border-radius: 10px; font-weight: 700; font-size: clamp(15px, min(1.45vw, 2.2vh), 18px); text-decoration: none; transition: translate .15s }
 .hb:hover { translate: 0 -3px }
 a.solid, a.solid:hover { background: #9d95f0; color: #14111f }
 a.line { box-shadow: inset 0 0 0 2px #4a4361 }
-.col { position: relative; z-index: 1; box-sizing: border-box; padding: clamp(12px, 2.2vh, 20px) 8px; border-radius: 14px 14px 0 0; color: #14111f; display: flex; flex-direction: column; gap: 4px; font-size: clamp(11px, 1.05vw, 14px); font-weight: 600; animation: rise .7s both; transition: translate .2s }
-.col b { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; font-size: clamp(17px, min(2.2vw, 3.3vh), 28px); line-height: 1.05; }
+.col { position: relative; z-index: 1; box-sizing: border-box; padding: clamp(14px, 2.4vh, 20px) 8px; border-radius: 14px 14px 0 0; color: #14111f; display: flex; flex-direction: column; gap: 4px; font-size: clamp(11.5px, 1.05vw, 14px); font-weight: 600; animation: rise .7s both; transition: translate .2s }
+.col b { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; font-size: clamp(18px, min(2.3vw, 3.5vh), 28px); line-height: 1.05; }
 .col-tall { height: 88%; }
 .col-mid { height: 73%; }
 .col-low { height: 55%; }
 .col:hover { translate: 0 -8px }
-.sheet { position: absolute; left: 50%; margin-left: calc(clamp(92px, 12.5vh, 140px) / -2); bottom: 42%; width: clamp(92px, 12.5vh, 140px); height: clamp(120px, 16.5vh, 182px); box-sizing: border-box; padding: clamp(12px, 1.8vh, 20px) clamp(10px, 1.4vh, 16px); background: #f1effa; display: flex; flex-direction: column; gap: clamp(7px, 1.1vh, 12px); rotate: 6deg; animation: drop 4s ease-in-out infinite }
-.sheet img { width: clamp(26px, 3.8vh, 40px); height: clamp(26px, 3.8vh, 40px); }
+.sheet { position: absolute; left: 50%; margin-left: calc(clamp(96px, 14vh, 140px) / -2); bottom: 42%; width: clamp(96px, 14vh, 140px); height: clamp(124px, 18.2vh, 182px); box-sizing: border-box; padding: clamp(12px, 1.9vh, 20px) clamp(10px, 1.5vh, 16px); background: #f1effa; display: flex; flex-direction: column; gap: clamp(7px, 1.2vh, 12px); rotate: 6deg; animation: drop 4s ease-in-out infinite }
+.sheet img { width: clamp(28px, 4.2vh, 40px); height: clamp(28px, 4.2vh, 40px); }
 @keyframes drop { 0% { translate: 0 -40px; opacity: 0 } 25%, 70% { translate: 0 0; opacity: 1 } 100% { translate: 0 110px; opacity: 1 } }
 @keyframes wipe { from { clip-path: polygon(26px 0, 26px 0, 0 100%, 0 100%) } }
 @keyframes spin { from { rotate: -270deg; scale: .4 } }
@@ -481,10 +484,12 @@ div[aria-hidden="true"] > div:nth-child(6) { animation-delay: -3.2s }
 <div class="desk"><header style="background:#14111f"><div style="max-width:1140px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;min-height:72px">
 <strong style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.95;font-size:24px"><img src="/assets/logo.png" alt="" style="width:40px;height:40px;vertical-align:middle"><span style="display:inline-block;width:12px"></span>oblique <span style="color:#9d95f0">docs</span></strong>
 <a href="#tools" class="nav-tools-btn"><span class="nav-tools-bars" aria-hidden="true"><i style="background:#e9815f"></i><i style="background:#a9cf63"></i><i style="background:#e8c252"></i><i style="background:#62b7dc"></i><i style="background:#dd85bc"></i></span><span>All tools</span><span class="nav-tools-arrow" aria-hidden="true">&#8594;</span></a></div></header>
-<section style="background:#14111f;overflow:hidden;text-align:center"><div class="hero-in">
+<section class="hero-sec"><div class="hero-in">
+<div class="hero-top">
 <h1 class="hero-h1">Drop it. <span>Fix it.</span></h1>
 <p class="hero-sub">Merge, sign, shrink or convert your PDFs without your files leaving your computer.</p>
 <div class="hero-cta"><a class="hb solid" href="#choose-download" data-dl-open="1"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"></path></svg>Download for Windows</a><a class="hb line" href="https://github.com/sedegah/Oblique-Docs/releases/download/v0.1.1/ObliqueDocs-0.1.1-amd64.deb"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"></path></svg>Download for Linux</a></div>
+</div>
 <div class="hero-stage">
 <span class="sheet" aria-hidden="true"><img src="/assets/logo.png" alt=""><span style="height:8px;width:100%;background:#cfcbe0"></span><span style="height:8px;width:82%;background:#cfcbe0"></span><span style="height:8px;width:94%;background:#cfcbe0"></span><span style="height:8px;width:64%;background:#cfcbe0"></span></span><div class="col col-tall" style="background:#e9815f;animation-delay:0.0s"><b>Organize</b><span>Merge · Split · Reorder</span></div><div class="col col-mid" style="background:#a9cf63;animation-delay:0.08s"><b>Optimize</b><span>Compress · Repair · OCR</span></div><div class="col col-low" style="background:#e8c252;animation-delay:0.16s"><b>Convert</b><span>To and from PDF</span></div><div class="col col-mid" style="background:#62b7dc;animation-delay:0.24s"><b>Edit</b><span>Rotate · Crop · Watermark</span></div><div class="col col-tall" style="background:#dd85bc;animation-delay:0.32s"><b>Security</b><span>Sign · Protect · Unlock</span></div></div></div></section>
 <section style="max-width:1140px;margin:0 auto;padding:0 24px;box-sizing:border-box;padding-top:64px"><img src="/assets/app-preview.png" alt="Oblique Docs home screen with a drop area, tool search and five tool groups" style="display:block;width:100%;height:auto;border:1px solid #4a4361"></section>
