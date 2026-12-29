@@ -10,8 +10,9 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Node / JS modules
+# Node / JS modules & Cloudflare cache
 node_modules/
+.wrangler/
 
 # Compiled binaries, installers, MSIX packages, scripts & build directories
 *.exe
