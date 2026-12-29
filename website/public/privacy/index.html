@@ -233,7 +233,7 @@
     <section>
       <h2>2. Update checks</h2>
       <p>Oblique Docs checks for new versions automatically in the background so it can let you know when an update is available. You can also check manually from the app.</p>
-      <p>An update check makes a web request to <a href="https://oblique-updates.sedegahkimathi.workers.dev/latest.json">oblique-updates.sedegahkimathi.workers.dev/latest.json</a>.</p>
+      <p>An update check makes a lightweight web request to our update server hosted on Cloudflare to read the latest version number.</p>
       <p>That request includes the app's version in its <strong>User-Agent</strong> header. It does not include your documents, their names, or account details — because there are no accounts. Like any request to a website, it is visible to the hosting provider, Cloudflare, together with standard connection details such as your IP address, the time of the request, and your device's user agent.</p>
       <p>If you choose to install an update, the installer is downloaded from the link in the update file and checked against a SHA-256 hash before it is run.</p>
     </section>
