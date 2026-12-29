@@ -129,11 +129,12 @@ a.mcta:hover, a.mcta:active { color: #eeebf7; translate: 4px 4px; box-shadow: 4p
 .hb:hover { translate: 0 -3px }
 a.solid, a.solid:hover { background: #9d95f0; color: #14111f }
 a.line { box-shadow: inset 0 0 0 2px #4a4361 }
-.col { position: relative; z-index: 1; box-sizing: border-box; padding: clamp(14px, 2.4vh, 20px) 8px; border-radius: 14px 14px 0 0; color: #14111f; display: flex; flex-direction: column; gap: 4px; font-size: clamp(11.5px, 1.05vw, 14px); font-weight: 600; animation: rise .7s both; transition: translate .2s }
+.desk > section:nth-of-type(2) { padding-top: clamp(96px, 12vh, 148px) !important; }
+.col { position: relative; z-index: 1; box-sizing: border-box; padding: clamp(14px, 2.4vh, 20px) 8px 28px; margin-bottom: -14px; border-radius: 14px 14px 0 0; color: #14111f; display: flex; flex-direction: column; gap: 4px; font-size: clamp(11.5px, 1.05vw, 14px); font-weight: 600; animation: rise .7s both; transition: translate .2s }
 .col b { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; font-size: clamp(18px, min(2.3vw, 3.5vh), 28px); line-height: 1.05; }
-.col-tall { height: 88%; }
-.col-mid { height: 73%; }
-.col-low { height: 55%; }
+.col-tall { height: calc(88% + 14px); }
+.col-mid { height: calc(73% + 14px); }
+.col-low { height: calc(55% + 14px); }
 .col:hover { translate: 0 -8px }
 .sheet { position: absolute; left: 50%; margin-left: calc(clamp(96px, 14vh, 140px) / -2); bottom: 42%; width: clamp(96px, 14vh, 140px); height: clamp(124px, 18.2vh, 182px); box-sizing: border-box; padding: clamp(12px, 1.9vh, 20px) clamp(10px, 1.5vh, 16px); background: #f1effa; display: flex; flex-direction: column; gap: clamp(7px, 1.2vh, 12px); rotate: 6deg; animation: drop 4s ease-in-out infinite }
 .sheet img { width: clamp(28px, 4.2vh, 40px); height: clamp(28px, 4.2vh, 40px); }
