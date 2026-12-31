@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://obliquedocs.sedegahkimathi.workers.dev/sitemap.xml
+Sitemap: https://docs.obliquesuite.com/sitemap.xml
