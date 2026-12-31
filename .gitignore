@@ -13,6 +13,8 @@ __pycache__/
 # Node / JS modules & Cloudflare cache
 node_modules/
 .wrangler/
+.cloudflare/
+.cf/
 
 # Compiled binaries, installers, MSIX packages, scripts & build directories
 *.exe
@@ -46,7 +48,14 @@ packaging/publish_config.json
 wrangler.toml
 wrangler.json
 wrangler.jsonc
+wrangler.*.toml
+wrangler.*.json
+wrangler.*.jsonc
 .dev.vars
+.dev.vars.*
+*.secret
+*.secrets
+*wrangler-account*.json
 *.db
 *.sqlite
 *.sqlite3

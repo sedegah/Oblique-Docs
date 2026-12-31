@@ -19,7 +19,7 @@ APPIMAGE_URL = f"{RELEASE_BASE}/ObliqueDocs-{VERSION}-x86_64.AppImage"
 SITE_URL = "https://docs.obliquesuite.com"
 PRIVACY_URL = "/privacy/"
 GITHUB_URL = "https://github.com/sedegah/Oblique-Docs"
-PAGE_TITLE = "Oblique Docs — Free Offline PDF &amp; Office Tools for Windows &amp; Linux"
+PAGE_TITLE = "Oblique Docs - Free Offline PDF &amp; Office Tools for Windows &amp; Linux"
 META_DESCRIPTION = (
     "Oblique Docs is a fast, free, offline desktop app for Windows and Linux to "
     "merge, split, compress, convert, edit, OCR, and sign PDFs without your files "
