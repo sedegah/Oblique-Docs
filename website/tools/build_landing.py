@@ -16,10 +16,61 @@ DOWNLOAD_URL = f"{RELEASE_BASE}/ObliqueDocs-Setup-{VERSION}.exe"
 MSIX_URL = f"{RELEASE_BASE}/ObliqueDocs-{VERSION}.msix"
 DEB_URL = f"{RELEASE_BASE}/ObliqueDocs-{VERSION}-amd64.deb"
 APPIMAGE_URL = f"{RELEASE_BASE}/ObliqueDocs-{VERSION}-x86_64.AppImage"
+SITE_URL = "https://obliquedocs.sedegahkimathi.workers.dev"
 PRIVACY_URL = "/privacy/"
 GITHUB_URL = "https://github.com/sedegah/Oblique-Docs"
+PAGE_TITLE = "Oblique Docs — Free Offline PDF &amp; Office Tools for Windows &amp; Linux"
+META_DESCRIPTION = (
+    "Oblique Docs is a fast, free, offline desktop app for Windows and Linux to "
+    "merge, split, compress, convert, edit, OCR, and sign PDFs without your files "
+    "leaving your computer."
+)
+STRUCTURED_DATA = json.dumps(
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "Oblique Docs",
+                "alternateName": ["ObliqueDocs", "oblique docs"],
+                "url": f"{SITE_URL}/",
+                "description": META_DESCRIPTION,
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Oblique Docs",
+                "operatingSystem": "Windows 10, Windows 11, Linux",
+                "applicationCategory": "UtilitiesApplication",
+                "softwareVersion": VERSION,
+                "url": f"{SITE_URL}/",
+                "downloadUrl": DOWNLOAD_URL,
+                "image": f"{SITE_URL}/og-image.png",
+                "screenshot": f"{SITE_URL}/assets/app-preview.png",
+                "description": META_DESCRIPTION,
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Kimathi Sedegah",
+                    "url": GITHUB_URL,
+                },
+                "sameAs": [GITHUB_URL],
+            },
+        ],
+    },
+    ensure_ascii=False,
+    separators=(",", ":"),
+)
 SCROLLBAR_CSS = (
     '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    f'<meta name="description" content="{META_DESCRIPTION}">'
+    '<meta name="keywords" content="Oblique Docs, ObliqueDocs, offline PDF tools, PDF editor, merge PDF, split PDF, compress PDF, convert PDF, sign PDF, OCR PDF, Windows PDF app, Linux PDF app">'
+    '<meta name="author" content="Kimathi Sedegah">'
+    '<meta name="robots" content="index, follow">'
+    f'<link rel="canonical" href="{SITE_URL}/">'
     '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">'
     '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">'
     '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">'
@@ -28,9 +79,17 @@ SCROLLBAR_CSS = (
     '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">'
     '<link rel="manifest" href="/site.webmanifest">'
     '<meta name="theme-color" content="#14111f">'
-    '<meta property="og:title" content="Oblique Docs">'
-    '<meta property="og:description" content="Fast, private PDF and Office tools that stay on your computer.">'
-    '<meta property="og:image" content="/og-image.png">'
+    '<meta property="og:type" content="website">'
+    '<meta property="og:site_name" content="Oblique Docs">'
+    f'<meta property="og:url" content="{SITE_URL}/">'
+    f'<meta property="og:title" content="{PAGE_TITLE}">'
+    f'<meta property="og:description" content="{META_DESCRIPTION}">'
+    f'<meta property="og:image" content="{SITE_URL}/og-image.png">'
+    '<meta name="twitter:card" content="summary_large_image">'
+    f'<meta name="twitter:title" content="{PAGE_TITLE}">'
+    f'<meta name="twitter:description" content="{META_DESCRIPTION}">'
+    f'<meta name="twitter:image" content="{SITE_URL}/og-image.png">'
+    f'<script type="application/ld+json">{STRUCTURED_DATA}</script>'
     "<style>html,body{background:#14111f;scrollbar-width:none;-ms-overflow-style:none}"
     "html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}</style>"
 )
@@ -335,11 +394,13 @@ def main() -> None:
         raise SystemExit(f"Expected 1 privacy link, found {privacy_count}")
     template = template.replace('href="#privacy"', f'href="{PRIVACY_URL}"')
 
-    # Hide scrollbars and inject responsive mobile redesign CSS.
+    # Hide scrollbars, inject SEO metadata, and add responsive mobile/desktop CSS.
     title = "<title>Oblique Docs</title>"
     if template.count(title) != 1:
         raise SystemExit("Could not find the page title")
-    template = template.replace(title, title + SCROLLBAR_CSS + f"<style>{MOBILE_CSS}</style>", 1)
+    template = template.replace(
+        title, f"<title>{PAGE_TITLE}</title>" + SCROLLBAR_CSS + f"<style>{MOBILE_CSS}</style>", 1
+    )
 
     # Redesign the desktop header "All tools" link into the oblique 5-bar button.
     old_nav_btn = '<a href="#tools" style="padding:12px 0;font-weight:600">All tools</a>'
