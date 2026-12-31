@@ -37,6 +37,13 @@ STRUCTURED_DATA = json.dumps(
                 "description": META_DESCRIPTION,
             },
             {
+                "@type": "Organization",
+                "name": "Oblique Docs",
+                "url": f"{SITE_URL}/",
+                "logo": f"{SITE_URL}/icon-512.png",
+                "sameAs": [GITHUB_URL],
+            },
+            {
                 "@type": "SoftwareApplication",
                 "name": "Oblique Docs",
                 "operatingSystem": "Windows 10, Windows 11, Linux",
@@ -67,11 +74,14 @@ STRUCTURED_DATA = json.dumps(
 SCROLLBAR_CSS = (
     '<meta name="viewport" content="width=device-width, initial-scale=1">'
     f'<meta name="description" content="{META_DESCRIPTION}">'
+    '<meta name="application-name" content="Oblique Docs">'
     '<meta name="keywords" content="Oblique Docs, ObliqueDocs, offline PDF tools, PDF editor, merge PDF, split PDF, compress PDF, convert PDF, sign PDF, OCR PDF, Windows PDF app, Linux PDF app">'
     '<meta name="author" content="Kimathi Sedegah">'
     '<meta name="robots" content="index, follow">'
     f'<link rel="canonical" href="{SITE_URL}/">'
     '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">'
+    '<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=2">'
+    '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">'
     '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">'
     '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">'
     '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">'
